@@ -11,7 +11,7 @@ Python学習のアウトプットとして、データ構造、ファイル保�
 
 ## 作成背景
 
-Pythonの基礎（データ構造・JSON保存・関数分割・入力検証）を実践するために、AIの解説を受けながら本人が実装した前段階の学習用リポジトリです。その後 FastAPI 学習用の [`coffee-log-api`](https://github.com/minamoto2000/coffee-log-api) を経て、主成果物のWebアプリ `Your Drip`（https://github.com/minamoto2000/coffee-log-web）へ発展させました。
+Pythonの基礎（データ構造・JSON保存・関数分割・入力検証）を実践するために、AIの解説を受けながら本人が実装した前段階の学習用リポジトリです。その後 FastAPI 学習用の [`coffee-log-api`](https://github.com/minamoto2000/coffee-log-api) を経て、主成果物のWebアプリ `Your Drip`（https://github.com/minamoto2000/your_drip）へ発展させました。
 
 Pythonの学習を進めていく中で、インプットだけでは処理の流れやデータの扱いを十分に理解できず、知識が曖昧なままになりがちでした。  
 そこで、ファイル保存・関数分割・入力バリデーションなどの基礎を実践するためのアウトプットとしてWebアプリを構想し、その足掛かりとして基礎的な技術で最低限の機能を持つCLIアプリを作成しました。  
@@ -126,4 +126,4 @@ coffee-log-cli/
 - 日付・メモ機能の追加
 
 ### Webアプリ化
-このCLIアプリで整理した記録機能は、FastAPI を使った [`coffee-log-api`](https://github.com/minamoto2000/coffee-log-api) と、Webアプリ [`Your Drip`（coffee-log-web）](https://github.com/minamoto2000/coffee-log-web) へ発展済みです。
+このCLIアプリで整理した記録機能は、FastAPI を使った [`coffee-log-api`](https://github.com/minamoto2000/coffee-log-api) と、Webアプリ [`Your Drip`（your_drip）](https://github.com/minamoto2000/your_drip) へ発展済みです。

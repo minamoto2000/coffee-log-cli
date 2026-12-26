@@ -11,6 +11,8 @@ Python学習のアウトプットとして、データ構造、ファイル保�
 
 ## 作成背景
 
+Pythonの基礎（データ構造・JSON保存・関数分割・入力検証）を実践するために、AIの解説を受けながら本人が実装した前段階の学習用リポジトリです。その後 FastAPI 学習用の [`coffee-log-api`](https://github.com/minamoto2000/coffee-log-api) を経て、主成果物のWebアプリ `Your Drip`（https://github.com/minamoto2000/coffee-log-web）へ発展させました。
+
 Pythonの学習を進めていく中で、インプットだけでは処理の流れやデータの扱いを十分に理解できず、知識が曖昧なままになりがちでした。  
 そこで、ファイル保存・関数分割・入力バリデーションなどの基礎を実践するためのアウトプットとしてWebアプリを構想し、その足掛かりとして基礎的な技術で最低限の機能を持つCLIアプリを作成しました。  
 また、日常の関心があるコーヒー記録を題材にすることでモチベーションを保ち、実際に使うことを意識して開発しました。
@@ -52,6 +54,8 @@ cd coffee-log-cli
 python main.py
 ```
 
+`python` コマンドがない環境（macOS / Ubuntu 等）では `python3 main.py` に読み替えてください。
+
 ## メニュー
 
 アプリ起動後、以下のメニューを選択できます。
@@ -68,27 +72,35 @@ python main.py
 ```text
 coffee-log-cli/
 ├── main.py      # メニュー表示、入力受付、各機能の呼び出し
-└── logs.json    # 抽出ログ保存用ファイル
+└── logs.json    # 抽出ログ保存用ファイル（自動生成）
 ```
+
+`logs.json` はリポジトリに含まれません（Git管理外）。最初にログを追加したときに自動生成されます。
 
 ## 保存データ
 
 抽出ログとして最低限振り返りに必要な情報に絞り、豆の名前・湯量・豆の量・スコアを保存する構成にしました。
 
-- 豆の名前
-- 湯量（g）
-- 豆の量（g）
-- スコア（1〜5点）
+`logs.json` は、1件の抽出ログを1要素とする配列形式です。
+
+| キー | 内容 | 値 |
+|---|---|---|
+| `bean_name` | 豆の名前 | 空でない文字列 |
+| `water_g` | 湯量（g） | 1以上の整数 |
+| `dose_g` | 豆の量（g） | 1以上の整数 |
+| `overall_score` | スコア | 1〜5の整数 |
 
 ## JSON例
 
 ```json
-{
-  "bean_name": "Ethiopia",
-  "water_g": 250,
-  "beans_g": 15,
-  "score": 4
-}
+[
+    {
+        "bean_name": "Ethiopia",
+        "water_g": 250,
+        "dose_g": 15,
+        "overall_score": 4
+    }
+]
 ```
 
 ## 工夫した点
@@ -114,6 +126,4 @@ coffee-log-cli/
 - 日付・メモ機能の追加
 
 ### Webアプリ化
-将来的には、このCLIアプリで整理した記録機能をもとに、FastAPIを用いたWebアプリへ発展させる予定です。  
-CLIで実装した「記録・保存・一覧表示・詳細表示」をAPIとして再設計し、バックエンド開発の基礎が伝わる構成に広げたいと考えています。
-
+このCLIアプリで整理した記録機能は、FastAPI を使った [`coffee-log-api`](https://github.com/minamoto2000/coffee-log-api) と、Webアプリ [`Your Drip`（coffee-log-web）](https://github.com/minamoto2000/coffee-log-web) へ発展済みです。
